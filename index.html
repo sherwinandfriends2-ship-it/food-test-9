@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FoodHub - Discover Food</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #ff6b35;
+      --primary-dark: #e95622;
+      --dark: #202020;
+      --text: #555;
+      --light: #f7f7f7;
+      --white: #ffffff;
+      --border: #e7e7e7;
+      --success: #27ae60;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fafafa;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1250px;
+      margin: auto;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links button {
+      background: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-links button:hover {
+      color: var(--primary);
+    }
+
+    .cart-button {
+      position: relative;
+      background: var(--dark) !important;
+      color: white !important;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: white;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 5px;
+    }
+
+    /* =========================
+       PAGES
+    ========================= */
+
+    .page {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      max-width: 1250px;
+      margin: auto;
+      padding: 80px 25px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .primary-button {
+      background: var(--primary);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .primary-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .hero-image {
+      min-height: 450px;
+      border-radius: 25px;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 107, 53, 0.9),
+          rgba(255, 159, 64, 0.75)
+        ),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80")
+        center/cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 20px;
+      border-radius: 16px;
+      max-width: 300px;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 5px;
+    }
+
+    /* =========================
+       GENERAL CONTENT
+    ========================= */
+
+    .container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 50px 25px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: var(--text);
+      margin-bottom: 30px;
+    }
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    .search-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .search-container input:focus {
+      border-color: var(--primary);
+    }
+
+    /* =========================
+       CATEGORIES
+    ========================= */
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+    }
+
+    .category {
+      white-space: nowrap;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 30px;
+      color: var(--text);
+    }
+
+    .category.active,
+    .category:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* =========================
+       RESTAURANT GRID
+    ========================= */
+
+    .restaurant-grid,
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .restaurant-card,
+    .food-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .restaurant-card:hover,
+    .food-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .restaurant-card img,
+    .food-card img {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 7px;
+    }
+
+    .card-content p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .restaurant-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .rating {
+      color: #f39c12;
+      font-weight: bold;
+    }
+
+    /* =========================
+       FOOD ITEMS
+    ========================= */
+
+    .food-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+
+    .add-food-button {
+      width: 100%;
+      background: var(--dark);
+      color: white;
+      padding: 12px;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    /* =========================
+       RESTAURANT DETAILS
+    ========================= */
+
+    .restaurant-banner {
+      height: 280px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .restaurant-banner img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .restaurant-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.05)
+      );
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+      color: white;
+    }
+
+    /* =========================
+       CART
+    ========================= */
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 30px;
+    }
+
+    .cart-items {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quantity-controls button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--light);
+      font-weight: bold;
+    }
+
+    .summary {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      height: fit-content;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      color: var(--text);
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      margin-top: 15px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .checkout-button {
+      width: 100%;
+      margin-top: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    /* =========================
+       FORMS
+    ========================= */
+
+    .form-container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    /* =========================
+       SELLER REQUIREMENTS
+    ========================= */
+
+    .requirements {
+      display: grid;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .requirement {
+      background: var(--light);
+      padding: 17px;
+      border-radius: 12px;
+    }
+
+    .requirement h4 {
+      margin-bottom: 5px;
+    }
+
+    .question-box {
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .question-box h4 {
+      margin-bottom: 12px;
+    }
+
+    .question-box label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    /* =========================
+       CHECKOUT STEPS
+    ========================= */
+
+    .steps {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--light);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .step.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* =========================
+       SUCCESS
+    ========================= */
+
+    .success-box {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: auto auto 20px;
+      border-radius: 50%;
+      background: #e9f8ef;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    /* =========================
+       EMPTY STATE
+    ========================= */
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 25px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      color: #bbb;
+      max-width: 500px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 12px 15px;
+      }
+
+      .container {
+        padding: 35px 15px;
+      }
+
+      .form-container {
+        padding: 22px;
+      }
+
+      .steps {
+        flex-direction: column;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header>
+    <div class="navbar">
+      <div class="logo" onclick="showPage('home')">
+        FoodHub
+      </div>
+
+      <div class="nav-links">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('restaurants')">Explore</button>
+        <button onclick="showPage('sell')">Open a Shop</button>
+        <button class="cart-button" onclick="showPage('cart')">
+          Cart
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================= HOME PAGE ================= -->
+
+  <main id="home" class="page active">
+
+    <section class="hero">
+      <div>
+        <h1>
+          Good food,
+          <span>your way.</span>
+        </h1>
+
+        <p>
+          Discover food from local eateries, restaurants, home cooks,
+          and independent food sellers. Order your favorite meals or
+          create your own food shop.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button"
+                  onclick="showPage('restaurants')">
+            Explore Food
+          </button>
+
+          <button class="secondary-button"
+                  onclick="showPage('sell')">
+            Open Your Shop
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-card">
+          <h3>Eat or Sell</h3>
+          <p>
+            Customers can discover food while sellers can publish
+            their own food business.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="container">
+      <h2 class="section-title">
+        How FoodHub Works
+      </h2>
+
+      <p class="section-description">
+        A simple platform for both customers and food sellers.
+      </p>
+
+      <div class="restaurant-grid">
+
+        <div class="restaurant-card">
+          <div class="card-content">
+            <h3>1. Discover</h3>
+            <p>
+              Search restaurants, home-based food businesses,
+              snacks, meals, and drinks.
+            </p>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <div class="card-content">
+            <h3>2. Order</h3>
+            <p>
+              Choose your food, add it to your cart, provide your
+              order details, and confirm your purchase.
+            </p>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <div class="card-content">
+            <h3>3. Sell</h3>
+            <p>
+              Answer the seller requirements, add your food,
+              and publish your own shop.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= RESTAURANTS PAGE ================= -->
+
+  <main id="restaurants" class="page">
+
+    <section class="container">
+
+      <h1 class="section-title">
+        Explore Food
+      </h1>
+
+      <p class="section-description">
+        Find food from restaurants and independent sellers.
+      </p>
+
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search food or restaurants..."
+          oninput="searchRestaurants()"
+        />
+      </div>
+
+
+      <div class="categories">
+
+        <button class="category active"
+                onclick="filterCategory('All', this)">
+          All
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Filipino', this)">
+          Filipino
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Fast Food', this)">
+          Fast Food
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Desserts', this)">
+          Desserts
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Drinks', this)">
+          Drinks
+        </button>
+
+        <button class="category"
+                onclick="filterCategory('Street Food', this)">
+          Street Food
+        </button>
+
+      </div>
+
+
+      <div
+        class="restaurant-grid"
+        id="restaurantGrid">
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= SHOP DETAILS PAGE ================= -->
+
+  <main id="shopDetails" class="page">
+
+    <section class="container">
+
+      <button class="secondary-button"
+              onclick="showPage('restaurants')">
+        ← Back to Explore
+      </button>
+
+      <br><br>
+
+      <div id="shopDetailsContent"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= CART PAGE ================= -->
+
+  <main id="cart" class="page">
+
+    <section class="container">
+
+      <h1 class="section-title">
+        Your Cart
+      </h1>
+
+      <p class="section-description">
+        Review your selected food before placing your order.
+      </p>
+
+
+      <div class="cart-layout">
+
+        <div class="cart-items"
+             id="cartItems">
+        </div>
+
+
+        <div class="summary">
+
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₱0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span id="deliveryFee">₱49</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="totalPrice">₱0</span>
+          </div>
+
+          <button
+            class="checkout-button"
+            onclick="goToCheckout()">
+            Proceed to Checkout
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= CHECKOUT PAGE ================= -->
+
+  <main id="checkout" class="page">
+
+    <section class="container">
+
+      <div class="form-container">
+
+        <div class="steps">
+          <div class="step active">1. Details</div>
+          <div class="step">2. Payment</div>
+          <div class="step">3. Confirmation</div>
+        </div>
+
+        <h2 class="section-title">
+          Delivery Details
+        </h2>
+
+        <p class="section-description">
+          Please provide the required information for your order.
+        </p>
+
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your name"
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Enter your phone number"
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea
+            id="customerAddress"
+            placeholder="Enter your complete address">
+          </textarea>
+        </div>
+
+
+        <div class="form-group">
+          <label>Order Type</label>
+
+          <select id="orderType">
+            <option>Delivery</option>
+            <option>Pickup</option>
+          </select>
+        </div>
+
+
+        <div class="form-group">
+          <label>Payment Method</label>
+
+          <select id="paymentMethod">
+            <option>Cash on Delivery</option>
+            <option>GCash</option>
+            <option>Credit / Debit Card</option>
+          </select>
+        </div>
+
+
+        <button
+          class="primary-button"
+          style="width: 100%;"
+          onclick="placeOrder()">
+          Place Order
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= ORDER SUCCESS ================= -->
+
+  <main id="orderSuccess" class="page">
+
+    <section class="container">
+
+      <div class="form-container">
+
+        <div class="success-box">
+
+          <div class="success-icon">
+            ✓
+          </div>
+
+          <h1>Order Confirmed!</h1>
+
+          <p class="section-description">
+            Your food order has been submitted successfully.
+            The restaurant or seller can now process your order.
+          </p>
+
+          <button
+            class="primary-button"
+            onclick="showPage('home')">
+            Return Home
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= SELL PAGE ================= -->
+
+  <main id="sell" class="page">
+
+    <section class="container">
+
+      <div class="form-container">
+
+        <h1 class="section-title">
+          Open Your Food Shop
+        </h1>
+
+        <p class="section-description">
+          Publish your own food business and allow customers to
+          discover and order your products.
+        </p>
+
+
+        <h3>Basic Requirements</h3>
+
+        <div class="requirements">
+
+          <div class="requirement">
+            <h4>Provide Accurate Information</h4>
+            <p>
+              Shop names, contact information, and food details
+              should be correct.
+            </p>
+          </div>
+
+          <div class="requirement">
+            <h4>Food Safety</h4>
+            <p>
+              Sellers should prepare and handle food safely and
+              responsibly.
+            </p>
+          </div>
+
+          <div class="requirement">
+            <h4>Clear Prices</h4>
+            <p>
+              Food prices and additional charges should be clearly
+              displayed.
+            </p>
+          </div>
+
+          <div class="requirement">
+            <h4>Responsible Selling</h4>
+            <p>
+              Sellers should provide legitimate products and avoid
+              misleading information.
+            </p>
+          </div>
+
+        </div>
+
+
+        <h3 style="margin-bottom: 15px;">
+          Basic Seller Questions
+        </h3>
+
+
+        <div class="question-box">
+
+          <h4>
+            Do you agree to provide accurate food and shop information?
+          </h4>
+
+          <label>
+            <input type="radio"
+                   name="q1"
+                   value="yes">
+            Yes
+          </label>
+
+          <label>
+            <input type="radio"
+                   name="q1"
+                   value="no">
+            No
+          </label>
+
+        </div>
+
+
+        <div class="question-box">
+
+          <h4>
+            Do you agree to follow proper food preparation and safety practices?
+          </h4>
+
+          <label>
+            <input type="radio"
+                   name="q2"
+                   value="yes">
+            Yes
+          </label>
+
+          <label>
+            <input type="radio"
+                   name="q2"
+                   value="no">
+            No
+          </label>
+
+        </div>
+
+
+        <div class="question-box">
+
+          <h4>
+            Will you provide clear and accurate prices for your food?
+          </h4>
+
+          <label>
+            <input type="radio"
+                   name="q3"
+                   value="yes">
+            Yes
+          </label>
+
+          <label>
+            <input type="radio"
+                   name="q3"
+                   value="no">
+            No
+          </label>
+
+        </div>
+
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+
+
+        <h2 style="margin-bottom: 20px;">
+          Shop Information
+        </h2>
+
+
+        <div class="form-group">
+          <label>Shop Name</label>
+
+          <input
+            type="text"
+            id="sellerShopName"
+            placeholder="Example: Tony's Food Corner"
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label>Food Category</label>
+
+          <select id="sellerCategory">
+            <option>Filipino</option>
+            <option>Fast Food</option>
+            <option>Desserts</option>
+            <option>Drinks</option>
+            <option>Street Food</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+
+        <div class="form-group">
+          <label>Shop Description</label>
+
+          <textarea
+            id="sellerDescription"
+            placeholder="Describe your food business...">
+          </textarea>
+        </div>
+
+
+        <div class="form-group">
+          <label>Shop Image URL</label>
+
+          <input
+            type="text"
+            id="sellerImage"
+            placeholder="Paste an image link here"
+          />
+        </div>
+
+
+        <h2 style="margin: 30px 0 20px;">
+          First Food Item
+        </h2>
+
+
+        <div class="form-group">
+          <label>Food Name</label>
+
+          <input
+            type="text"
+            id="sellerFoodName"
+            placeholder="Example: Chicken Burger"
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label>Food Price (₱)</label>
+
+          <input
+            type="number"
+            id="sellerFoodPrice"
+            placeholder="Example: 120"
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label>Food Description</label>
+
+          <textarea
+            id="sellerFoodDescription"
+            placeholder="Describe your food item...">
+          </textarea>
+        </div>
+
+
+        <button
+          class="primary-button"
+          style="width: 100%;"
+          onclick="publishShop()">
+          Publish My Shop
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+        <h2>FoodHub</h2>
+        <p>
+          A simple food marketplace where people can discover,
+          order, sell, and publish food businesses.
+        </p>
+      </div>
+
+      <div>
+        <h3>For Customers</h3>
+        <p>Discover food</p>
+        <p>Order meals</p>
+      </div>
+
+      <div>
+        <h3>For Sellers</h3>
+        <p>Open a shop</p>
+        <p>Publish food</p>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    /*
+    ========================================
+    DEFAULT SHOPS
+    ========================================
+    */
+
+    const defaultShops = [
+
+      {
+        id: 1,
+
+        name: "Cebu Eats",
+
+        category: "Filipino",
+
+        description:
+          "Traditional Filipino meals made with local ingredients.",
+
+        image:
+          "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80",
+
+        rating: "4.8",
+
+        foods: [
+
+          {
+            name: "Chicken Adobo",
+
+            description:
+              "Classic Filipino chicken cooked in soy sauce and vinegar.",
+
+            price: 149,
+
+            image:
+              "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+          },
+
+          {
+            name: "Pork Sisig",
+
+            description:
+              "A sizzling Filipino favorite.",
+
+            price: 159,
+
+            image:
+              "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80"
+          }
+
+        ]
+      },
+
+
+      {
+        id: 2,
+
+        name: "Burger District",
+
+        category: "Fast Food",
+
+        description:
+          "Burgers, fries, and quick meals.",
+
+        image:
+          "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80",
+
+        rating: "4.6",
+
+        foods: [
+
+          {
+            name: "Classic Burger",
+
+            description:
+              "Juicy beef patty with fresh vegetables.",
+
+            price: 129,
+
+            image:
+              "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+          },
+
+          {
+            name: "Loaded Fries",
+
+            description:
+              "Crispy fries with cheese and toppings.",
+
+            price: 99,
+
+            image:
+              "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80"
+          }
+
+        ]
+      },
+
+
+      {
+        id: 3,
+
+        name: "Sweet Corner",
+
+        category: "Desserts",
+
+        description:
+          "Fresh cakes, cookies, and sweet treats.",
+
+        image:
+          "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80",
+
+        rating: "4.9",
+
+        foods: [
+
+          {
+            name: "Chocolate Cake",
+
+            description:
+              "Soft and rich chocolate cake.",
+
+            price: 110,
+
+            image:
+              "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+          }
+
+        ]
+      }
+
+    ];
+
+
+    /*
+    ========================================
+    LOAD SHOPS
+    ========================================
+    */
+
+    let userShops =
+      JSON.parse(localStorage.getItem("foodHubShops")) || [];
+
+    let shops =
+      [...defaultShops, ...userShops];
+
+
+    /*
+    ========================================
+    CART
+    ========================================
+    */
+
+    let cart =
+      JSON.parse(localStorage.getItem("foodHubCart")) || [];
+
+
+    /*
+    ========================================
+    CURRENT CATEGORY
+    ========================================
+    */
+
+    let currentCategory = "All";
+
+
+    /*
+    ========================================
+    PAGE NAVIGATION
+    ========================================
+    */
+
+    function showPage(pageId) {
+
+      document.querySelectorAll(".page")
+        .forEach(page => {
+
+          page.classList.remove("active");
+
+        });
+
+
+      document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+
+      if (pageId === "restaurants") {
+        renderRestaurants();
+      }
+
+
+      if (pageId === "cart") {
+        renderCart();
+      }
+
+    }
+
+
+    /*
+    ========================================
+    RENDER RESTAURANTS
+    ========================================
+    */
+
+    function renderRestaurants() {
+
+      const grid =
+        document.getElementById("restaurantGrid");
+
+
+      const search =
+        document
+          .getElementById("searchInput")
+          .value
+          .toLowerCase();
+
+
+      let filteredShops =
+        shops.filter(shop => {
+
+          const matchesCategory =
+            currentCategory === "All" ||
+            shop.category === currentCategory;
+
+
+          const matchesSearch =
+            shop.name
+              .toLowerCase()
+              .includes(search) ||
+
+            shop.description
+              .toLowerCase()
+              .includes(search);
+
+
+          return matchesCategory && matchesSearch;
+
+        });
+
+
+      if (filteredShops.length === 0) {
+
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No shops found</h3>
+            <p>
+              Try another search or category.
+            </p>
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      grid.innerHTML =
+        filteredShops.map(shop => `
+
+          <div
+            class="restaurant-card"
+            onclick="openShop(${shop.id})"
+            style="cursor: pointer;"
+          >
+
+            <img
+              src="${shop.image}"
+              alt="${shop.name}"
+            >
+
+            <div class="card-content">
+
+              <h3>${shop.name}</h3>
+
+              <p>${shop.description}</p>
+
+              <div class="restaurant-info">
+
+                <span>${shop.category}</span>
+
+                <span class="rating">
+                  ★ ${shop.rating}
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `).join("");
+
+    }
+
+
+    /*
+    ========================================
+    SEARCH
+    ========================================
+    */
+
+    function searchRestaurants() {
+
+      renderRestaurants();
+
+    }
+
+
+    /*
+    ========================================
+    CATEGORY FILTER
+    ========================================
+    */
+
+    function filterCategory(category, button) {
+
+      currentCategory = category;
+
+
+      document
+        .querySelectorAll(".category")
+        .forEach(btn => {
+
+          btn.classList.remove("active");
+
+        });
+
+
+      button.classList.add("active");
+
+
+      renderRestaurants();
+
+    }
+
+
+    /*
+    ========================================
+    OPEN SHOP
+    ========================================
+    */
+
+    function openShop(shopId) {
+
+      const shop =
+        shops.find(shop =>
+          shop.id === shopId
+        );
+
+
+      if (!shop) return;
+
+
+      const content =
+        document.getElementById(
+          "shopDetailsContent"
+        );
+
+
+      content.innerHTML = `
+
+        <div class="restaurant-banner">
+
+          <img
+            src="${shop.image}"
+            alt="${shop.name}"
+          >
+
+          <div class="restaurant-banner-overlay">
+
+            <div>
+
+              <h1>${shop.name}</h1>
+
+              <p>
+                ${shop.category}
+                •
+                ★ ${shop.rating}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <h2 class="section-title">
+          Menu
+        </h2>
+
+
+        <div class="food-grid">
+
+          ${shop.foods.map((food, index) => `
+
+            <div class="food-card">
+
+              <img
+                src="${food.image}"
+                alt="${food.name}"
+              >
+
+              <div class="card-content">
+
+                <h3>${food.name}</h3>
+
+                <p>
+                  ${food.description}
+                </p>
+
+                <div class="food-price">
+                  ₱${food.price}
+                </div>
+
+                <button
+                  class="add-food-button"
+                  onclick="addToCart(${shop.id}, ${index})"
+                >
+                  Add to Cart
+                </button>
+
+              </div>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+      `;
+
+
+      showPage("shopDetails");
+
+    }
+
+
+    /*
+    ========================================
+    ADD TO CART
+    ========================================
+    */
+
+    function addToCart(shopId, foodIndex) {
+
+      const shop =
+        shops.find(shop =>
+          shop.id === shopId
+        );
+
+
+      const food =
+        shop.foods[foodIndex];
+
+
+      const existingItem =
+        cart.find(item =>
+          item.name === food.name &&
+          item.shopId === shopId
+        );
+
+
+      if (existingItem) {
+
+        existingItem.quantity++;
+
+      } else {
+
+        cart.push({
+
+          shopId: shop.id,
+
+          shopName: shop.name,
+
+          name: food.name,
+
+          price: Number(food.price),
+
+          image: food.image,
+
+          quantity: 1
+
+        });
+
+      }
+
+
+      saveCart();
+
+      updateCartCount();
+
+      alert(
+        food.name +
+        " was added to your cart!"
+      );
+
+    }
+
+
+    /*
+    ========================================
+    SAVE CART
+    ========================================
+    */
+
+    function saveCart() {
+
+      localStorage.setItem(
+        "foodHubCart",
+        JSON.stringify(cart)
+      );
+
+    }
+
+
+    /*
+    ========================================
+    UPDATE CART COUNT
+    ========================================
+    */
+
+    function updateCartCount() {
+
+      const totalItems =
+        cart.reduce(
+          (total, item) =>
+            total + item.quantity,
+          0
+        );
+
+
+      document
+        .getElementById("cartCount")
+        .textContent = totalItems;
+
+    }
+
+
+    /*
+    ========================================
+    RENDER CART
+    ========================================
+    */
+
+    function renderCart() {
+
+      const cartItems =
+        document.getElementById("cartItems");
+
+
+      if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+
+          <div class="empty-state">
+
+            <h3>Your cart is empty</h3>
+
+            <p>
+              Explore food and add something delicious.
+            </p>
+
+            <br>
+
+            <button
+              class="primary-button"
+              onclick="showPage('restaurants')"
+            >
+              Explore Food
+            </button>
+
+          </div>
+
+        `;
+
+      } else {
+
+        cartItems.innerHTML =
+          cart.map((item, index) => `
+
+            <div class="cart-item">
+
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+              >
+
+              <div class="cart-item-info">
+
+                <h3>${item.name}</h3>
+
+                <p>
+                  ${item.shopName}
+                </p>
+
+                <strong>
+                  ₱${item.price}
+                </strong>
+
+
+                <div class="quantity-controls">
+
+                  <button
+                    onclick="changeQuantity(${index}, -1)"
+                  >
+                    −
+                  </button>
+
+                  <span>
+                    ${item.quantity}
+                  </span>
+
+                  <button
+                    onclick="changeQuantity(${index}, 1)"
+                  >
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+
+              <button
+                onclick="removeItem(${index})"
+              >
+                ✕
+              </button>
+
+            </div>
+
+          `).join("");
+
+      }
+
+
+      updateSummary();
+
+    }
+
+
+    /*
+    ========================================
+    CHANGE QUANTITY
+    ========================================
+    */
+
+    function changeQuantity(index, amount) {
+
+      cart[index].quantity += amount;
+
+
+      if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+
+      }
+
+
+      saveCart();
+
+      updateCartCount();
+
+      renderCart();
+
+    }
+
+
+    /*
+    ========================================
+    REMOVE ITEM
+    ========================================
+    */
+
+    function removeItem(index) {
+
+      cart.splice(index, 1);
+
+      saveCart();
+
+      updateCartCount();
+
+      renderCart();
+
+    }
+
+
+    /*
+    ========================================
+    UPDATE SUMMARY
+    ========================================
+    */
+
+    function updateSummary() {
+
+      const subtotal =
+        cart.reduce(
+          (total, item) =>
+            total +
+            (item.price * item.quantity),
+          0
+        );
+
+
+      const deliveryFee =
+        cart.length > 0 ? 49 : 0;
+
+
+      const total =
+        subtotal + deliveryFee;
+
+
+      document
+        .getElementById("subtotal")
+        .textContent =
+          "₱" + subtotal.toFixed(2);
+
+
+      document
+        .getElementById("deliveryFee")
+        .textContent =
+          "₱" + deliveryFee.toFixed(2);
+
+
+      document
+        .getElementById("totalPrice")
+        .textContent =
+          "₱" + total.toFixed(2);
+
+    }
+
+
+    /*
+    ========================================
+    CHECKOUT
+    ========================================
+    */
+
+    function goToCheckout() {
+
+      if (cart.length === 0) {
+
+        alert(
+          "Your cart is empty."
+        );
+
+        return;
+
+      }
+
+
+      showPage("checkout");
+
+    }
+
+
+    /*
+    ========================================
+    PLACE ORDER
+    ========================================
+    */
+
+    function placeOrder() {
+
+      const name =
+        document
+          .getElementById("customerName")
+          .value
+          .trim();
+
+
+      const phone =
+        document
+          .getElementById("customerPhone")
+          .value
+          .trim();
+
+
+      const address =
+        document
+          .getElementById("customerAddress")
+          .value
+          .trim();
+
+
+      if (
+        !name ||
+        !phone ||
+        !address
+      ) {
+
+        alert(
+          "Please complete all required delivery information."
+        );
+
+        return;
+
+      }
+
+
+      cart = [];
+
+
+      saveCart();
+
+      updateCartCount();
+
+      showPage("orderSuccess");
+
+    }
+
+
+    /*
+    ========================================
+    PUBLISH SHOP
+    ========================================
+    */
+
+    function publishShop() {
+
+      const q1 =
+        document.querySelector(
+          'input[name="q1"]:checked'
+        );
+
+
+      const q2 =
+        document.querySelector(
+          'input[name="q2"]:checked'
+        );
+
+
+      const q3 =
+        document.querySelector(
+          'input[name="q3"]:checked'
+        );
+
+
+      if (
+        !q1 ||
+        !q2 ||
+        !q3
+      ) {
+
+        alert(
+          "Please answer all seller questions."
+        );
+
+        return;
+
+      }
+
+
+      if (
+        q1.value !== "yes" ||
+        q2.value !== "yes" ||
+        q3.value !== "yes"
+      ) {
+
+        alert(
+          "You must agree to the basic seller requirements before publishing a shop."
+        );
+
+        return;
+
+      }
+
+
+      const shopName =
+        document
+          .getElementById("sellerShopName")
+          .value
+          .trim();
+
+
+      const category =
+        document
+          .getElementById("sellerCategory")
+          .value;
+
+
+      const description =
+        document
+          .getElementById("sellerDescription")
+          .value
+          .trim();
+
+
+      const shopImage =
+        document
+          .getElementById("sellerImage")
+          .value
+          .trim();
+
+
+      const foodName =
+        document
+          .getElementById("sellerFoodName")
+          .value
+          .trim();
+
+
+      const foodPrice =
+        document
+          .getElementById("sellerFoodPrice")
+          .value;
+
+
+      const foodDescription =
+        document
+          .getElementById("sellerFoodDescription")
+          .value
+          .trim();
+
+
+      if (
+        !shopName ||
+        !description ||
+        !foodName ||
+        !foodPrice
+      ) {
+
+        alert(
+          "Please complete the required shop and food information."
+        );
+
+        return;
+
+      }
+
+
+      const newShop = {
+
+        id: Date.now(),
+
+        name: shopName,
+
+        category: category,
+
+        description: description,
+
+        image:
+          shopImage ||
+          "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80",
+
+        rating: "New",
+
+        foods: [
+
+          {
+            name: foodName,
+
+            description: foodDescription,
+
+            price: Number(foodPrice),
+
+            image:
+              shopImage ||
+              "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+          }
+
+        ]
+
+      };
+
+
+      userShops.push(newShop);
+
+      shops =
+        [...defaultShops, ...userShops];
+
+
+      localStorage.setItem(
+        "foodHubShops",
+        JSON.stringify(userShops)
+      );
+
+
+      alert(
+        "Congratulations! Your food shop has been published."
+      );
+
+
+      clearSellerForm();
+
+
+      currentCategory = "All";
+
+
+      showPage("restaurants");
+
+
+      renderRestaurants();
+
+    }
+
+
+    /*
+    ========================================
+    CLEAR SELLER FORM
+    ========================================
+    */
+
+    function clearSellerForm() {
+
+      document
+        .getElementById("sellerShopName")
+        .value = "";
+
+
+      document
+        .getElementById("sellerDescription")
+        .value = "";
+
+
+      document
+        .getElementById("sellerImage")
+        .value = "";
+
+
+      document
+        .getElementById("sellerFoodName")
+        .value = "";
+
+
+      document
+        .getElementById("sellerFoodPrice")
+        .value = "";
+
+
+      document
+        .getElementById("sellerFoodDescription")
+        .value = "";
+
+
+      document
+        .querySelectorAll(
+          'input[type="radio"]'
+        )
+        .forEach(input => {
+
+          input.checked = false;
+
+        });
+
+    }
+
+
+    /*
+    ========================================
+    INITIALIZE WEBSITE
+    ========================================
+    */
+
+    renderRestaurants();
+
+    updateCartCount();
+
+  </script>
+
+</body>
+</html>
